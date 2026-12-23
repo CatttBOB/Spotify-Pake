@@ -38,30 +38,43 @@
       {
         hosts: ["open.spotify.com"],
         content: `
-        /* 1. Убираем правую панель ("Сейчас играет", сведения об исполнителе, лента друзей, очередь) */
+        /* 1. Полностью убираем правую панель ("Сейчас играет", "Об исполнителе", очередь, лента друзей) */
+        aside,
         [data-testid="right-sidebar"],
-        aside[aria-label="Сейчас играет"],
-        aside[aria-label="Now Playing View"],
+        [class*="RightSidebar"],
+        .Root__right-sidebar,
         button[data-testid="control-button-npv"],
-        button[aria-label="Лента друзей"],
-        button[aria-label="Friend Activity"] {
+        button[aria-label*="Лента друзей"],
+        button[aria-label*="Friend Activity"] {
           display: none !important;
+          width: 0 !important;
         }
 
-        /* 2. Убираем кнопки "Установить приложение", "Премиум" и "Что нового" в верхней панели */
+        /* Перестраиваем основную сетку окна на две колонки (без пустого места справа) */
+        .Root__top-container {
+          grid-template-areas:
+            "global-nav global-nav"
+            "left-sidebar main-view"
+            "now-playing-bar now-playing-bar" !important;
+          grid-template-columns: auto 1fr !important;
+        }
+
+        /* 2. Убираем кнопки "Установить приложение", "Премиум", "Что нового" и "Обзор" */
         a[href="/download"],
         [data-testid="upgrade-button"],
         button[aria-label="Что нового"],
-        button[aria-label="What's New"] {
+        button[aria-label="What's New"],
+        button[data-testid="browse-button"] {
           display: none !important;
         }
 
-        /* 3. Убираем подкасты, аудиокниги и лишние фильтры в Медиатеке и на Главной */
+        /* 3. Убираем подкасты и аудиокниги в Медиатеке и на Главной */
         button[aria-label="Подкасты"],
         button[aria-label="Podcasts"],
         button[aria-label="Аудиокниги"],
         button[aria-label="Audiobooks"],
-        [data-testid="chip-item"]:has(a[href*="/genre/podcasts"]),
+        [role="checkbox"]:has(span:only-child),
+        div[role="list"] > div:has(a[href*="/genre/podcasts"]),
         section[aria-label*="подкаст" i],
         section[aria-label*="Podcast" i],
         section[aria-label*="аудиокниг" i],
@@ -69,12 +82,13 @@
           display: none !important;
         }
 
-        /* 4. Убираем лишние кнопки в нижнем плеере (текст песни, подключение устройств, полноэкранный режим) */
+        /* 4. Убираем лишние кнопки в нижнем плеере (текст песни, очередь, устройства, полноэкранный режим, мини-плеер) */
         button[data-testid="lyrics-button"],
         button[data-testid="control-button-queue"],
         button[aria-label="Подключиться к устройству"],
         button[aria-label="Connect to a device"],
-        button[data-testid="fullscreen-mode-button"] {
+        button[data-testid="fullscreen-mode-button"],
+        button[data-testid="pip-toggle-button"] {
           display: none !important;
         }
       `,
