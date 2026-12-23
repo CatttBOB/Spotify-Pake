@@ -30,10 +30,6 @@
     }
   `;
 
-    // Site tweaks only load on their own hosts (and subdomains), so a site
-    // packaged by a user never inherits rules written for another app.
-    // `content` applies on every platform; `immersive` only under the macOS
-    // hidden title bar, where the traffic lights overlap the page.
     const siteStyles = [
       {
         hosts: ["open.spotify.com"],
@@ -85,6 +81,28 @@
         footer button[aria-label="Connect to a device"],
         footer button[data-testid="fullscreen-mode-button"],
         footer button[data-testid="pip-toggle-button"] {
+          display: none !important;
+        }
+      `,
+      },
+      {
+        hosts: ["https://whatsapp.com"],
+        content: `
+        /* 1. Растягиваем интерфейс на всю ширину окна (убираем серые поля по бокам) */
+        #app > div > div {
+          max-width: 100% !important;
+          width: 100% !important;
+          height: 100% !important;
+          top: 0 !important;
+          margin: 0 !important;
+          box-shadow: none !important;
+        }
+
+        /* 2. Скрываем баннеры с предложением скачать WhatsApp для Windows */
+        [data-testid="intro-md-beta-logo-dark"],
+        [data-testid="intro-md-beta-logo-light"],
+        a[href*="https://whatsapp.com"],
+        div:has(> a[href*="https://whatsapp.com"]) {
           display: none !important;
         }
       `,
@@ -174,9 +192,6 @@
     const matchedSites = siteStyles.filter(({ hosts }) =>
       hosts.some((host) => hostname === host || hostname.endsWith(`.${host}`)),
     );
-    // An app whose extension restyles the site (`site_styles: false`, set by
-    // the runtime builder) keeps only the window rules: the content tweaks
-    // would fight the extension's own layout.
     const siteStylesOn = window["pakeConfig"]?.site_styles !== false;
     const siteCSS = (key) =>
       matchedSites.map((site) => site[key] || "").join("\n");
@@ -197,7 +212,6 @@
       "pake-content-style",
     );
 
-    // Top spacing adapts to head-hiding scenarios
     const isMac = /Mac/i.test(navigator.userAgent);
     if (hasImmersiveHeader(window["pakeConfig"])) {
       const topPaddingCSS = isMac
