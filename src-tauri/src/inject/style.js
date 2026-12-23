@@ -38,25 +38,22 @@
       {
         hosts: ["open.spotify.com"],
         content: `
-        /* 1. Полностью убираем правую панель ("Сейчас играет", "Об исполнителе", очередь, лента друзей) */
-        aside,
+        /* 1. Обнуляем ширину правой панели в сетке Spotify (убирает черную полосу справа) */
+        :root, .Root__top-container {
+          --right-sidebar-width: 0px !important;
+          --panel-gap: 0px !important;
+        }
+
+        /* Скрываем только правую панель (не трогая нижний плеер) */
+        #Desktop_PanelContainer_Id,
         [data-testid="right-sidebar"],
-        [class*="RightSidebar"],
         .Root__right-sidebar,
         button[data-testid="control-button-npv"],
         button[aria-label*="Лента друзей"],
         button[aria-label*="Friend Activity"] {
           display: none !important;
           width: 0 !important;
-        }
-
-        /* Перестраиваем основную сетку окна на две колонки (без пустого места справа) */
-        .Root__top-container {
-          grid-template-areas:
-            "global-nav global-nav"
-            "left-sidebar main-view"
-            "now-playing-bar now-playing-bar" !important;
-          grid-template-columns: auto 1fr !important;
+          min-width: 0 !important;
         }
 
         /* 2. Убираем кнопки "Установить приложение", "Премиум", "Что нового" и "Обзор" */
@@ -73,7 +70,6 @@
         button[aria-label="Podcasts"],
         button[aria-label="Аудиокниги"],
         button[aria-label="Audiobooks"],
-        [role="checkbox"]:has(span:only-child),
         div[role="list"] > div:has(a[href*="/genre/podcasts"]),
         section[aria-label*="подкаст" i],
         section[aria-label*="Podcast" i],
@@ -82,13 +78,13 @@
           display: none !important;
         }
 
-        /* 4. Убираем лишние кнопки в нижнем плеере (текст песни, очередь, устройства, полноэкранный режим, мини-плеер) */
-        button[data-testid="lyrics-button"],
-        button[data-testid="control-button-queue"],
-        button[aria-label="Подключиться к устройству"],
-        button[aria-label="Connect to a device"],
-        button[data-testid="fullscreen-mode-button"],
-        button[data-testid="pip-toggle-button"] {
+        /* 4. Убираем лишние кнопки в нижнем плеере (оставляем сам плеер, перемотку и громкость) */
+        footer button[data-testid="lyrics-button"],
+        footer button[data-testid="control-button-queue"],
+        footer button[aria-label="Подключиться к устройству"],
+        footer button[aria-label="Connect to a device"],
+        footer button[data-testid="fullscreen-mode-button"],
+        footer button[data-testid="pip-toggle-button"] {
           display: none !important;
         }
       `,
