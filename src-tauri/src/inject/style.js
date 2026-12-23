@@ -36,7 +36,51 @@
     // hidden title bar, where the traffic lights overlap the page.
     const siteStyles = [
       {
-        hosts: ["chatgpt.com", "chat.openai.com"],
+        hosts: ["open.spotify.com"],
+        content: `
+        /* 1. Убираем правую панель ("Сейчас играет", сведения об исполнителе, лента друзей, очередь) */
+        [data-testid="right-sidebar"],
+        aside[aria-label="Сейчас играет"],
+        aside[aria-label="Now Playing View"],
+        button[data-testid="control-button-npv"],
+        button[aria-label="Лента друзей"],
+        button[aria-label="Friend Activity"] {
+          display: none !important;
+        }
+
+        /* 2. Убираем кнопки "Установить приложение", "Премиум" и "Что нового" в верхней панели */
+        a[href="/download"],
+        [data-testid="upgrade-button"],
+        button[aria-label="Что нового"],
+        button[aria-label="What's New"] {
+          display: none !important;
+        }
+
+        /* 3. Убираем подкасты, аудиокниги и лишние фильтры в Медиатеке и на Главной */
+        button[aria-label="Подкасты"],
+        button[aria-label="Podcasts"],
+        button[aria-label="Аудиокниги"],
+        button[aria-label="Audiobooks"],
+        [data-testid="chip-item"]:has(a[href*="/genre/podcasts"]),
+        section[aria-label*="подкаст" i],
+        section[aria-label*="Podcast" i],
+        section[aria-label*="аудиокниг" i],
+        section[aria-label*="Audiobook" i] {
+          display: none !important;
+        }
+
+        /* 4. Убираем лишние кнопки в нижнем плеере (текст песни, подключение устройств, полноэкранный режим) */
+        button[data-testid="lyrics-button"],
+        button[data-testid="control-button-queue"],
+        button[aria-label="Подключиться к устройству"],
+        button[aria-label="Connect to a device"],
+        button[data-testid="fullscreen-mode-button"] {
+          display: none !important;
+        }
+      `,
+      },
+      {
+        hosts: ["chatgpt.com", "https://openai.com"],
         immersive: `
         #app-shell-sidebar > div {
           padding-top: 24px;
@@ -52,7 +96,7 @@
       `,
       },
       {
-        hosts: ["gemini.google.com"],
+        hosts: ["https://google.com"],
         immersive: `
         .side-nav-menu-button {
           margin-left: 76px !important;
